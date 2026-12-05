@@ -1,0 +1,16 @@
+{
+  "name": "grok-issue-labeler-action",
+  "version": "1.0.0",
+  "description": "GitHub Action that labels new issues with Grok, restricted to the label set you configure.",
+  "main": "src/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["github-action", "issues", "labels", "triage", "grok", "xai", "llm"],
+  "author": "Lowe Malone",
+  "license": "MIT"
+}

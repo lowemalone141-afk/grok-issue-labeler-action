@@ -1,0 +1,55 @@
+name: "Grok Issue Labeler"
+description: "Labels new issues using the xAI Grok API, choosing only from the labels you allow."
+author: "Lowe Malone"
+branding:
+  icon: "tag"
+  color: "gray-dark"
+
+inputs:
+  xai-api-key:
+    description: "xAI API key. Store it as a repository secret, e.g. secrets.XAI_API_KEY."
+    required: true
+  labels:
+    description: |
+      Allowed labels, one per line or comma separated. Optional description after a colon helps Grok:
+        bug: Something is broken
+        enhancement: New feature or request
+    required: true
+  github-token:
+    description: "Token used to add labels (needs issues: write)."
+    required: false
+    default: ${{ github.token }}
+  model:
+    description: "Grok model name."
+    required: false
+    default: "grok-4"
+  max-labels:
+    description: "Maximum number of labels to apply."
+    required: false
+    default: "3"
+  min-confidence:
+    description: "Ignore labels Grok is less confident about (0-1)."
+    required: false
+    default: "0.5"
+  fallback-label:
+    description: "Label to apply when nothing qualifies (must also be in 'labels'). Leave empty for none."
+    required: false
+    default: ""
+  dry-run:
+    description: "Compute labels and set outputs, but do not modify the issue."
+    required: false
+    default: "false"
+  base-url:
+    description: "OpenAI-compatible endpoint."
+    required: false
+    default: "https://api.x.ai/v1"
+
+outputs:
+  labels:
+    description: "JSON array of labels that were selected."
+  reasoning:
+    description: "Short explanation from Grok."
+
+runs:
+  using: "node24"
+  main: "src/main.js"

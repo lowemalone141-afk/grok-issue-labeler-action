@@ -1,0 +1,28 @@
+# Copy this file to .github/workflows/issue-labeler.yml in your repository.
+name: Label new issues with Grok
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: lowemalone141-afk/grok-issue-labeler-action@v1
+        with:
+          xai-api-key: ${{ secrets.XAI_API_KEY }}
+          labels: |
+            bug: Something is broken or crashes
+            enhancement: New feature or improvement request
+            documentation: Docs are missing, wrong or unclear
+            question: Usage question rather than a defect
+            performance: Slowness, high memory or CPU usage
+            needs-triage: Unclear, needs a maintainer to look
+          max-labels: 2
+          min-confidence: 0.6
+          fallback-label: needs-triage
